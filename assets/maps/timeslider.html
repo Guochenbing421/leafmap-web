@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landsat 时间序列</title>
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#08111f; font-family:'Segoe UI','Microsoft YaHei',sans-serif; overflow:hidden; }
+  #map { position:absolute; inset:0; background:#0b1626; }
+  .panel { position:absolute; left:50%; bottom:20px; transform:translateX(-50%); z-index:900; width:min(720px, calc(100% - 40px));
+           background:rgba(8,15,30,.9); backdrop-filter:blur(10px); border:1px solid rgba(34,211,238,.28);
+           border-radius:16px; padding:14px 20px 16px; box-shadow:0 12px 36px rgba(0,0,0,.5); color:#e2e8f0; }
+  .row { display:flex; align-items:center; gap:14px; }
+  #play { width:40px; height:40px; flex:0 0 40px; border-radius:50%; border:none; cursor:pointer; background:linear-gradient(135deg,#22d3ee,#0ea5e9);
+          color:#04121f; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(34,211,238,.35); }
+  #play:hover { filter:brightness(1.1); }
+  #year { font-size:26px; font-weight:700; color:#fff; letter-spacing:.02em; min-width:74px; font-variant-numeric:tabular-nums; }
+  #range { flex:1; accent-color:#22d3ee; cursor:pointer; }
+  .meta { display:flex; justify-content:space-between; margin-top:8px; font-size:12px; color:#94a3b8; padding-left:54px; }
+  .meta b { color:#67e8f9; font-weight:600; }
+  .badge { position:absolute; top:14px; left:60px; z-index:900; background:rgba(8,15,30,.86); color:#fff; padding:7px 15px;
+           border-radius:999px; font-size:13px; font-weight:600; border:1px solid rgba(34,211,238,.45); box-shadow:0 4px 14px rgba(0,0,0,.4); }
+  .badge small { color:#67e8f9; font-weight:500; margin-left:6px; }
+  .leaflet-control-attribution { background:rgba(8,15,30,.7)!important; color:#94a3b8!important; }
+  .leaflet-control-attribution a { color:#67e8f9!important; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="badge">Landsat 年度时间序列 <small>1984 – 2022 · 39 期</small></div>
+<div class="panel">
+  <div class="row">
+    <button id="play" title="播放/暂停">▶</button>
+    <div id="year">1984</div>
+    <input id="range" type="range" min="0" max="38" value="0" step="1">
+  </div>
+  <div class="meta"><span>拖动滑块或点击播放，查看地表变化</span><span id="counter"><b>01</b> / 39</span></div>
+</div>
+<script src="../vendor/leaflet/leaflet.js"></script>
+<script>
+  const years = [1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022];
+  const bounds = [[-8.586905969370095, -74.72249415376068], [-8.282107593468341, -74.1589809760325]];
+  const map = L.map('map', { zoomControl: true, attributionControl: true, minZoom: 8, maxZoom: 15 });
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 24, attribution: 'Tiles &copy; Esri' }).addTo(map);
+  const overlay = L.imageOverlay('../img/frames/1984.jpg', bounds, { opacity: 1, interactive: false }).addTo(map);
+  map.fitBounds(bounds, { padding: [30, 30] });
+
+  // preload frames
+  years.forEach(y => { const im = new Image(); im.src = '../img/frames/' + y + '.jpg'; });
+
+  const range = document.getElementById('range');
+  const yearEl = document.getElementById('year');
+  const counter = document.getElementById('counter');
+  const playBtn = document.getElementById('play');
+  let idx = 0, timer = null;
+
+  function show(i) {
+    idx = Math.max(0, Math.min(years.length - 1, i));
+    range.value = idx;
+    yearEl.textContent = years[idx];
+    overlay.setUrl('../img/frames/' + years[idx] + '.jpg');
+    counter.innerHTML = '<b>' + String(idx + 1).padStart(2, '0') + '</b> / ' + years.length;
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = '▶'; }
+  function play() {
+    if (timer) { stop(); return; }
+    playBtn.textContent = '❚❚';
+    timer = setInterval(() => { show((idx + 1) % years.length); }, 650);
+  }
+  range.addEventListener('input', e => { stop(); show(parseInt(e.target.value, 10)); });
+  playBtn.addEventListener('click', play);
+  show(0);
+</script>
+</body>
+</html>

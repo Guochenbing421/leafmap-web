@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leafmap 地理可视化实验 · 呈贡与全球</title>
+  <meta name="description" content="基于 leafmap 的五大交互式 GIS 场景：呈贡区栅格裁剪、Landsat 时间序列动图、左右图同步、卷帘对比与全球风场可视化。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ===================== 导航 ===================== -->
+<header class="nav" id="top">
+  <a class="brand" href="#top">
+    <span class="brand-mark">L</span>
+    <span>Leafmap <em>Lab</em></span>
+  </a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a class="nav-link" href="#clip">栅格裁剪</a>
+    <a class="nav-link" href="#timeseries">时间序列</a>
+    <a class="nav-link" href="#linked">左右同步</a>
+    <a class="nav-link" href="#split">卷帘对比</a>
+    <a class="nav-link" href="#wind">全球风场</a>
+  </nav>
+  <div class="nav-badge">leafmap 0.64.8</div>
+</header>
+
+<main>
+
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Leafmap Geospatial Showcase · 昆明 · 呈贡</div>
+        <h1>用 <span class="grad">Leafmap</span><br>读懂一座城，<br>也读懂整个地球。</h1>
+        <p class="lead">
+          从呈贡区卫星影像裁剪，到 39 年 Landsat 时间序列、双图联动、卷帘对比与全球风场粒子流——
+          五个基于 leafmap 的交互式 GIS 场景，汇集在同一个网页里。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#clip">开始探索 <span>→</span></a>
+          <a class="btn btn-ghost" href="#wind">全球风场可视化</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>05</strong><span>交互式场景</span></div>
+          <div><strong>39</strong><span>期 Landsat 影像</span></div>
+          <div><strong>181 × 360</strong><span>全球风场网格</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-glow"></div>
+          <img src="assets/img/chenggong_preview.jpg" alt="呈贡区卫星影像裁剪成果">
+          <div class="visual-tag top">呈贡区 · 栅格裁剪</div>
+          <div class="visual-tag bottom">1171 × 1135 px · EPSG:4326</div>
+        </div>
+        <div class="float-chip chip-1"><span class="pulse"></span> 卫星影像已裁剪</div>
+        <div class="float-chip chip-2">u / v 风场 · 粒子流</div>
+      </div>
+    </div>
+    <div class="scroll-hint">向下滚动 <span></span></div>
+  </section>
+
+  <!-- ===================== 01 栅格裁剪 ===================== -->
+  <section class="section" id="clip">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-no">01</div>
+        <div>
+          <div class="kicker">Raster Clip · 栅格裁剪</div>
+          <h2>用矢量掩膜，裁剪呈贡区的卫星影像</h2>
+          <p class="section-lead">
+            任务从一块矢量掩膜开始：矢量数据文件夹中的 <b>呈贡区.shp</b>（面积 536.98 km²）。
+            由于缺少现成的呈贡区栅格，我从 <b>Esri World Imagery</b> 导出了覆盖呈贡区的卫星影像
+            （102.70°E–103.00°E，24.71°N–25.00°N，1200×1200），再用 <code>leafmap.clip_raster</code>
+            按掩膜裁剪，得到 1171×1135 的 GeoTIFF 成果。
+          </p>
+        </div>
+      </div>
+
+      <div class="map-shell reveal">
+        <div class="map-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="map-title">leafmap.clip_raster · 呈贡区卫星影像裁剪</div>
+          <div class="map-status"><span class="pulse"></span> 交互地图</div>
+        </div>
+        <div class="map-body" style="--map-h: 620px">
+          <div class="map-loading"><div class="spinner"></div><span>正在加载地图…</span></div>
+          <iframe src="assets/maps/raster_clip.html" title="呈贡区栅格裁剪地图" loading="eager"></iframe>
+        </div>
+      </div>
+
+      <div class="info-grid reveal">
+        <div class="info-card">
+          <div class="info-label">矢量掩膜</div>
+          <div class="info-value">呈贡区.shp</div>
+          <div class="info-note">EPSG:4326 · 面积 536.98 km²</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">栅格来源</div>
+          <div class="info-value">Esri World Imagery</div>
+          <div class="info-note">导出范围 0.30° × 0.29° · 1200×1200 px</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">裁剪结果</div>
+          <div class="info-value">1171 × 1135 px</div>
+          <div class="info-note">有效像元 793,644 · nodata 535,441</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">输出格式</div>
+          <div class="info-value">GeoTIFF (DEFLATE)</div>
+          <div class="info-note">EPSG:4326 · 3 波段 uint8</div>
+        </div>
+      </div>
+
+      <div class="two-col reveal">
+        <div class="code-wrap">
+          <div class="code-head">
+            <span>python · 栅格裁剪</span>
+            <button class="copy-btn" type="button">复制</button>
+          </div>
+<pre><code><span class="k">import</span> leafmap
+
+<span class="c"># 1. 读取呈贡区矢量掩膜，按掩膜裁剪卫星影像</span>
+leafmap.<span class="f">clip_raster</span>(
+    <span class="s">"chenggong_raw.tif"</span>,        <span class="c"># 呈贡区卫星影像</span>
+    <span class="s">"呈贡区.shp"</span>,                <span class="c"># 矢量掩膜</span>
+    output=<span class="s">"chenggong_clip.tif"</span>,
+    driver=<span class="s">"GTiff"</span>,
+    compress=<span class="s">"DEFLATE"</span>,
+)</code></pre>
+        </div>
+
+        <div class="compare-card">
+          <div class="compare-title">裁剪前后对比</div>
+          <div class="compare-imgs">
+            <div class="compare-item">
+              <img src="assets/img/chenggong_raw.jpg" alt="裁剪前的呈贡区卫星影像">
+              <span>原始影像 · 1200×1200</span>
+            </div>
+            <div class="compare-arrow">→</div>
+            <div class="compare-item">
+              <img src="assets/img/chenggong_preview.jpg" alt="按呈贡区掩膜裁剪后的影像">
+              <span>裁剪结果 · 1171×1135</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 02 时间序列 ===================== -->
+  <section class="section" id="timeseries">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-no">02</div>
+        <div>
+          <div class="kicker">Time Slider · 时间序列</div>
+          <h2>39 年 Landsat 影像，一眼看见河流与城市的变迁</h2>
+          <p class="section-lead">
+            沿用 leafmap 课程的 Landsat 年度时间序列数据（1984–2022，共 39 期，697×377）。
+            每期影像叠加年份徽标与进度条后，由 <code>leafmap.png_to_gif</code> 合成循环动图；
+            页面下方同时提供可拖动、可自动播放的交互式时间滑块，对应 <code>leafmap.add_time_slider</code> 的课堂效果。
+          </p>
+        </div>
+      </div>
+
+      <div class="gif-layout reveal">
+        <div class="gif-card">
+          <div class="gif-stage">
+            <img src="assets/img/timeseries.gif" alt="Landsat 1984 至 2022 时间序列动图" width="697" height="377">
+          </div>
+          <div class="gif-meta"><span class="pulse"></span><b>GIF 动图</b> · 39 帧 · 697×377 · 2.5 fps · 循环播放</div>
+        </div>
+
+        <aside class="gif-side">
+          <h3>从 1984 到 2022</h3>
+          <p>河曲在 39 年间不断摆动，城镇与裸地沿河扩张。动图按年份顺序循环播放，左下角进度条同步显示时间进度。</p>
+          <div class="timeline-rail">
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>1984 · 起始年份</strong>河曲形态完整，地表以植被覆盖为主</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>2000 · 中期演变</strong>河道裁弯取直，沿岸出现更多人类活动痕迹</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>2010 · 持续变化</strong>牛轭湖与旧河道逐渐分离，城镇斑块扩大</div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div><strong>2022 · 最新一期</strong>39 期序列的最后一帧，与 1984 形成鲜明对比</div>
+            </div>
+          </div>
+          <a class="download-link" href="assets/img/timeseries.gif" download>下载动图 GIF ↓</a>
+        </aside>
+      </div>
+
+      <div class="info-grid cols-3 reveal">
+        <div class="info-card">
+          <div class="info-label">数据源</div>
+          <div class="info-value">Landsat 年度合成</div>
+          <div class="info-note">课程示例 timeseries.zip · 39 个 GeoTIFF</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">时间范围</div>
+          <div class="info-value">1984 – 2022</div>
+          <div class="info-note">39 期 · 每年 1 帧 · 697×377 px</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">输出动图</div>
+          <div class="info-value">timeseries.gif</div>
+          <div class="info-note">8.9 MB · 2.5 fps · 400 ms/帧 · 无限循环</div>
+        </div>
+      </div>
+
+      <div class="map-shell reveal" style="margin-top: 18px">
+        <div class="map-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="map-title">leafmap.add_time_slider · 交互式时间滑块</div>
+          <div class="map-status"><span class="pulse"></span> 可拖动 / 播放</div>
+        </div>
+        <div class="map-body" style="--map-h: 560px">
+          <div class="map-loading"><div class="spinner"></div><span>正在加载时间滑块…</span></div>
+          <iframe src="assets/maps/timeslider.html" title="Landsat 交互式时间滑块" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="code-wrap reveal">
+        <div class="code-head">
+          <span>python · 时间序列与 GIF</span>
+          <button class="copy-btn" type="button">复制</button>
+        </div>
+<pre><code><span class="k">import</span> leafmap
+
+<span class="c"># 课堂示例：在 Leafmap 地图中加入时间滑块</span>
+m = leafmap.<span class="f">Map</span>()
+m.<span class="f">add_time_slider</span>(
+    <span class="s">"landsat"</span>, time_interval=<span class="n">0.5</span>,
+    position=<span class="s">"bottomright"</span>, band=[<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>],
+    zoom_to_layer=<span class="k">True</span>,
+)
+
+<span class="c"># 将逐帧 PNG 合成为循环动图</span>
+leafmap.<span class="f">png_to_gif</span>(<span class="s">"frames"</span>, <span class="s">"timeseries.gif"</span>, fps=<span class="n">2.5</span>)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 03 左右图同步 ===================== -->
+  <section class="section" id="linked">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-no">03</div>
+        <div>
+          <div class="kicker">Linked Maps · 左右图同步</div>
+          <h2>双图联动：同一视野，两种底图</h2>
+          <p class="section-lead">
+            左侧为 Esri 卫星影像，右侧为 Esri 矢量地图，两侧共享同一个中心点与缩放级别。
+            拖动或缩放任意一侧，另一侧会实时跟随；呈贡区边界与中心标记同时叠加在两张图上，
+            便于对照地表覆盖与道路地名。这一效果对应 leafmap 的 <code>linked_maps</code>
+            （网页端以 Leaflet.Sync 实现同样的联动）。
+          </p>
+        </div>
+      </div>
+
+      <div class="map-shell reveal">
+        <div class="map-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="map-title">leafmap.linked_maps · center / zoom 双向同步</div>
+          <div class="map-status"><span class="pulse"></span> 拖动任一侧试试</div>
+        </div>
+        <div class="map-body" style="--map-h: 580px">
+          <div class="map-loading"><div class="spinner"></div><span>正在加载双图联动…</span></div>
+          <iframe src="assets/maps/linked.html" title="左右同步地图" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="info-grid cols-3 reveal">
+        <div class="info-card">
+          <div class="info-label">左侧图层</div>
+          <div class="info-value">Esri World Imagery</div>
+          <div class="info-note">卫星影像底图 · 叠加呈贡区边界</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">右侧图层</div>
+          <div class="info-value">Esri World Street Map</div>
+          <div class="info-note">矢量道路与地名 · 叠加呈贡区边界</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">同步机制</div>
+          <div class="info-value">center / zoom 双向同步</div>
+          <div class="info-note">Leaflet.Sync · 实时跟随 · 初始 11 级</div>
+        </div>
+      </div>
+
+      <div class="code-wrap reveal">
+        <div class="code-head">
+          <span>python · 左右图同步</span>
+          <button class="copy-btn" type="button">复制</button>
+        </div>
+<pre><code><span class="k">import</span> leafmap
+
+<span class="c"># 课堂示例：左右两幅地图联动</span>
+leafmap.<span class="f">linked_maps</span>(
+    rows=<span class="n">1</span>, cols=<span class="n">2</span>, height=<span class="s">"400px"</span>,
+    layers=[<span class="s">"Esri.WorldImagery"</span>, <span class="s">"Esri.WorldStreetMap"</span>],
+    labels=[<span class="s">"卫星影像"</span>, <span class="s">"矢量地图"</span>],
+)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 卷帘对比 ===================== -->
+  <section class="section" id="split">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-no">04</div>
+        <div>
+          <div class="kicker">Split Map · 卷帘对比</div>
+          <h2>拖动卷帘，卫星影像与矢量地图无缝切换</h2>
+          <p class="section-lead">
+            使用 <code>leafmap.foliumap.Map.split_map</code> 生成左右分屏卷帘：左侧为 Esri 卫星影像，
+            右侧为 Esri 矢量地图，中心位于昆明呈贡（24.86°N, 102.85°E），缩放 11 级。
+            拖动中间滑块，即可在两种底图之间无缝切换。
+          </p>
+        </div>
+      </div>
+
+      <div class="map-shell reveal">
+        <div class="map-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="map-title">leafmap.Map.split_map · 左右卷帘</div>
+          <div class="map-status"><span class="pulse"></span> 拖动中间滑块对比</div>
+        </div>
+        <div class="map-body" style="--map-h: 580px">
+          <div class="map-loading"><div class="spinner"></div><span>正在加载卷帘地图…</span></div>
+          <iframe src="assets/maps/split.html" title="卷帘对比地图" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="info-grid cols-3 reveal">
+        <div class="info-card">
+          <div class="info-label">左侧图层</div>
+          <div class="info-value">Esri World Imagery</div>
+          <div class="info-note">卫星影像 · 真实地表覆盖</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">右侧图层</div>
+          <div class="info-value">Esri World Street Map</div>
+          <div class="info-note">矢量地图 · 道路、地名与行政边界</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">交互方式</div>
+          <div class="info-value">拖动卷帘滑块</div>
+          <div class="info-note">中心 24.86°N, 102.85°E · 缩放 11 级</div>
+        </div>
+      </div>
+
+      <div class="code-wrap reveal">
+        <div class="code-head">
+          <span>python · 卷帘对比</span>
+          <button class="copy-btn" type="button">复制</button>
+        </div>
+<pre><code><span class="k">import</span> leafmap.foliumap <span class="k">as</span> leafmap
+
+m = leafmap.<span class="f">Map</span>(center=[<span class="n">24.86</span>, <span class="n">102.85</span>], zoom=<span class="n">11</span>, zoom_control=<span class="k">False</span>)
+m.<span class="f">split_map</span>(
+    left_layer=<span class="s">"Esri.WorldImagery"</span>,
+    right_layer=<span class="s">"Esri.WorldStreetMap"</span>,
+    left_label=<span class="s">"卫星影像"</span>,
+    right_label=<span class="s">"矢量地图"</span>,
+)
+m.<span class="f">to_html</span>(<span class="s">"split.html"</span>, width=<span class="s">"100%"</span>, height=<span class="s">"640px"</span>)</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 全球风场 ===================== -->
+  <section class="section" id="wind">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-no">05</div>
+        <div>
+          <div class="kicker">Global Wind · 全球风向</div>
+          <h2>课堂同款：全球风场粒子流动画</h2>
+          <p class="section-lead">
+            读取 NCEP 全球风场 NetCDF（<code>wind_global.nc</code>，u_wind / v_wind，1° 网格，2016-04-30 06:00 UTC），
+            将经度从 0–360° 平移至 -180–180°，再用 <code>leafmap.add_velocity</code> 渲染成动态粒子流线，
+            叠加 Esri 卫星影像与 countries.geojson 国界。颜色由深蓝→绿→黄→橙→红，表示风速由弱到强。
+          </p>
+        </div>
+      </div>
+
+      <div class="map-shell reveal">
+        <div class="map-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="map-title">leafmap.add_velocity · 全球风场粒子流</div>
+          <div class="map-status"><span class="pulse"></span> 实时粒子动画</div>
+        </div>
+        <div class="map-body" style="--map-h: 700px">
+          <div class="map-loading"><div class="spinner"></div><span>正在加载全球风场…</span></div>
+          <iframe src="assets/maps/wind.html" title="全球风向可视化" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="wind-legend reveal">
+        <div class="wind-legend-title">风速色带</div>
+        <div class="wind-scale">
+          <div class="gradient-bar"></div>
+          <div class="gradient-labels"><span>0</span><span>5</span><span>10</span><span>15</span><span>20+ m/s</span></div>
+        </div>
+        <div class="wind-legend-note">流线方向表示风向，颜色表示风速强弱</div>
+      </div>
+
+      <div class="info-grid reveal">
+        <div class="info-card">
+          <div class="info-label">数据文件</div>
+          <div class="info-value">wind_global.nc</div>
+          <div class="info-note">NCEP · 2016-04-30 06:00 UTC</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">风场变量</div>
+          <div class="info-value">u_wind / v_wind</div>
+          <div class="info-note">纬向风与经向风分量</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">网格范围</div>
+          <div class="info-value">181 × 360</div>
+          <div class="info-note">纬度 -90°~90° · 经度 -180°~179° · 1°</div>
+        </div>
+        <div class="info-card">
+          <div class="info-label">渲染接口</div>
+          <div class="info-value">leafmap.add_velocity</div>
+          <div class="info-note">velocity_scale=0.025 · max_velocity=25</div>
+        </div>
+      </div>
+
+      <div class="code-wrap reveal">
+        <div class="code-head">
+          <span>python · 全球风场</span>
+          <button class="copy-btn" type="button">复制</button>
+        </div>
+<pre><code><span class="k">import</span> xarray <span class="k">as</span> xr
+<span class="k">from</span> leafmap <span class="k">import</span> leafmap
+
+<span class="c"># 经度 0–360° → -180–180°，便于在全球底图上显示</span>
+ds = xr.<span class="f">open_dataset</span>(<span class="s">"wind_global.nc"</span>)
+ds = ds.<span class="f">assign_coords</span>(lon=((ds.lon + <span class="n">180</span>) % <span class="n">360</span>) - <span class="n">180</span>).<span class="f">sortby</span>(<span class="s">"lon"</span>)
+
+m = leafmap.<span class="f">Map</span>(center=[<span class="n">20</span>, <span class="n">0</span>], zoom=<span class="n">2</span>)
+m.<span class="f">add_basemap</span>(<span class="s">"Esri.WorldImagery"</span>)
+m.<span class="f">add_velocity</span>(
+    ds, zonal_speed=<span class="s">"u_wind"</span>, meridional_speed=<span class="s">"v_wind"</span>,
+    velocity_scale=<span class="n">0.025</span>, max_velocity=<span class="n">25</span>,
+    color_scale=[<span class="s">"rgb(0,0,150)"</span>, <span class="s">"rgb(0,150,0)"</span>, <span class="s">"rgb(255,255,0)"</span>,
+                 <span class="s">"rgb(255,165,0)"</span>, <span class="s">"rgb(150,0,0)"</span>],
+)
+m.<span class="f">add_geojson</span>(<span class="s">"countries.geojson"</span>, layer_name=<span class="s">"Countries"</span>)</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">Leafmap Lab · 呈贡与全球</div>
+      <p>
+        五个场景均由 leafmap 完成数据处理或地图生成，最终整合为可离线打开的静态网页。
+        底图瓦片与前端库通过 CDN 加载，建议在联网环境下使用 Chrome / Edge 浏览。
+      </p>
+    </div>
+    <div class="footer-meta">
+      数据：呈贡区矢量数据 · Esri World Imagery · Landsat 时间序列 · NCEP wind_global.nc<br>
+      <a href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
